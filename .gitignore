@@ -1,0 +1,11 @@
+exaone-finetuned_80/
+checkpoint-*/
+*.gguf
+*.bin
+*.pth
+build/
+*.exe
+*.a
+*.o
+*.dll
+*.so
