@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# AI 모델 파일 (용량 초과)
+*.gguf
+
+# 계약서 샘플 이미지 (개인정보)
+*.jpg
+*.jpeg
+*.png
+!app/src/main/res/**/*.png
+!app/src/main/res/**/*.jpg

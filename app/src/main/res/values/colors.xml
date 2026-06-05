@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 배경 계층 -->
+    <color name="bg_primary">#0D1117</color>
+    <color name="bg_surface">#161B22</color>
+    <color name="bg_elevated">#1C2333</color>
+    <color name="bg_input">#21262D</color>
+
+    <!-- 파랑 팔레트 -->
+    <color name="blue_primary">#1E7CE6</color>
+    <color name="blue_dark">#1565C0</color>
+    <color name="blue_medium">#1976D2</color>
+    <color name="blue_light">#4FC3F7</color>
+    <color name="blue_accent">#82B1FF</color>
+    <color name="blue_tint">#0D2137</color>
+
+    <!-- 텍스트 -->
+    <color name="text_primary">#E6EDF3</color>
+    <color name="text_secondary">#8B949E</color>
+    <color name="text_hint">#484F58</color>
+
+    <!-- 구분선 / 테두리 -->
+    <color name="divider">#21262D</color>
+    <color name="border">#30363D</color>
+
+    <!-- 판단 색상 -->
+    <color name="verdict_budan">#F85149</color>
+    <color name="verdict_juui">#F0883E</color>
+    <color name="verdict_yuhyo">#3FB950</color>
+</resources>

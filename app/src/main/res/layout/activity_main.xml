@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <!-- ══════════════════════════════════════════
+         카메라 화면
+    ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutCamera"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 카메라 프리뷰 + 가이드 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="120dp">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <com.example.ai.CameraGuideView
+                android:id="@+id/cameraGuideView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+        </FrameLayout>
+
+        <!-- 썸네일 스트립 -->
+        <HorizontalScrollView
+            android:id="@+id/scrollThumbnails"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@color/bg_surface"
+            android:visibility="gone"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/layoutThumbnails"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:padding="8dp"
+                android:gravity="center_vertical"/>
+        </HorizontalScrollView>
+
+        <!-- 상단 구분선 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border"/>
+
+        <!-- 하단 컨트롤 패널 -->
+        <ScrollView
+            android:id="@+id/scrollCameraPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bg_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="16dp">
+
+                <!-- 드래그 핸들 -->
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/border"/>
+
+                <!-- 상태 텍스트 -->
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="AI 모델 로딩 중..."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:paddingBottom="14dp"/>
+
+                <!-- 촬영 + 갤러리 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
+
+                    <Button
+                        android:id="@+id/btnCapture"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="📷  촬영"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/blue_medium"/>
+
+                    <Button
+                        android:id="@+id/btnGallery"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:text="🖼  갤러리"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary"
+                        android:backgroundTint="@color/bg_elevated"/>
+
+                </LinearLayout>
+
+                <!-- 분석 시작 버튼 -->
+                <Button
+                    android:id="@+id/btnAnalyzeText"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="분석 시작"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/blue_primary"/>
+
+                <!-- 구분선 -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="4dp"/>
+
+                <!-- 수기 입력 토글 -->
+                <TextView
+                    android:id="@+id/tvToggleManual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✏️  수기 입력 추가  ▼"
+                    android:textColor="@color/text_hint"
+                    android:textSize="13sp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"/>
+
+                <!-- 텍스트 입력창 -->
+                <EditText
+                    android:id="@+id/etManualInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="130dp"
+                    android:background="@drawable/input_bg"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_hint"
+                    android:hint="특약사항을 직접 입력하거나 OCR 결과를 수정하세요..."
+                    android:inputType="textMultiLine"
+                    android:gravity="top"
+                    android:padding="12dp"
+                    android:textSize="13sp"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════
+         조항 검토 화면
+    ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutReview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/bg_primary"
+        android:visibility="gone">
+
+        <!-- 툴바 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/toolbar_gradient"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="8dp">
+
+            <Button
+                android:id="@+id/btnBackFromReview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 촬영"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:background="@android:color/transparent"/>
+
+            <TextView
+                android:id="@+id/tvReviewTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="조항 검토"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <Button
+                android:id="@+id/btnStartAnalysis"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="분석 시작 →"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:background="@android:color/transparent"/>
+
+        </LinearLayout>
+
+        <!-- 안내 문구 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="OCR 오류를 수정하거나 내용을 추가하세요. 조항을 삭제하거나 새로 추가할 수도 있습니다."
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:padding="12dp"
+            android:background="@color/bg_surface"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerReview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:clipToPadding="false"/>
+
+        <!-- 하단: 조항 추가 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@color/bg_surface"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/divider" android:layout_gravity="top"/>
+
+            <Button
+                android:id="@+id/btnAddArticle"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="＋  조항 직접 추가"
+                android:textSize="13sp"
+                android:backgroundTint="@color/bg_elevated"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════
+         이미지 오버레이 화면
+    ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutImageOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <!-- 툴바 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/toolbar_gradient"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp">
+
+            <Button
+                android:id="@+id/btnBackFromImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 촬영"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="4dp"/>
+
+            <TextView
+                android:id="@+id/tvImageStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="분석 중..."
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:gravity="center"/>
+
+            <Button
+                android:id="@+id/btnEditText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✏️"
+                android:textSize="16sp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnShareImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="공유"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnViewList"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="목록 ▶"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp"/>
+
+        </LinearLayout>
+
+        <!-- 진행 표시 -->
+        <ProgressBar
+            android:id="@+id/progressBarImage"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/blue_light"
+            android:visibility="gone"/>
+
+        <com.example.ai.ContractImageView
+            android:id="@+id/contractImageView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/bg_surface"/>
+
+        <!-- 범례 바 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@color/bg_surface"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@color/verdict_budan"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="부당" android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:layout_marginStart="4dp" android:layout_marginEnd="16dp"/>
+
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@color/verdict_juui"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="주의" android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:layout_marginStart="4dp" android:layout_marginEnd="16dp"/>
+
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@color/verdict_yuhyo"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="유효" android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:layout_marginStart="4dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════
+         결과 목록 화면
+    ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutResult"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/bg_primary"
+        android:visibility="gone">
+
+        <!-- 툴바 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/toolbar_gradient"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 이미지"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:background="@android:color/transparent"/>
+
+            <TextView
+                android:id="@+id/tvResultTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="분석 결과"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <Button
+                android:id="@+id/btnShareResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="공유"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:background="@android:color/transparent"/>
+
+            <Button
+                android:id="@+id/btnEditTextResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✏️"
+                android:textSize="16sp"
+                android:background="@android:color/transparent"
+                android:minWidth="0dp"/>
+
+        </LinearLayout>
+
+        <!-- 진행 표시 -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/blue_light"
+            android:visibility="gone"/>
+
+        <!-- 필터 탭 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:background="@color/bg_surface">
+
+            <TextView android:id="@+id/tabAll"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:text="전체" android:gravity="center" android:textColor="@color/blue_medium"
+                android:textSize="14sp" android:textStyle="bold" android:background="@drawable/tab_underline"/>
+
+            <TextView android:id="@+id/tabBudan"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:text="부당" android:gravity="center" android:textColor="@color/text_secondary"
+                android:textSize="14sp"/>
+
+            <TextView android:id="@+id/tabJuui"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:text="주의" android:gravity="center" android:textColor="@color/text_secondary"
+                android:textSize="14sp"/>
+
+            <TextView android:id="@+id/tabYuhyo"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:text="유효" android:gravity="center" android:textColor="@color/text_secondary"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:clipToPadding="false"/>
+
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════
+         온보딩 오버레이
+    ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutOnboarding"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/bg_primary"
+        android:visibility="gone">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vpOnboarding"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <!-- 하단 패널 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp"
+            android:background="@color/bg_surface">
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/border"/>
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="18dp"
+                android:background="@color/border"/>
+
+            <LinearLayout
+                android:id="@+id/layoutDots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:paddingBottom="20dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp">
+
+                <Button
+                    android:id="@+id/btnSkipOnboarding"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="건너뛰기"
+                    android:textColor="@color/text_secondary"
+                    android:backgroundTint="@color/bg_elevated"/>
+
+                <Button
+                    android:id="@+id/btnNextOnboarding"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="2"
+                    android:text="다음 →"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/blue_primary"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
